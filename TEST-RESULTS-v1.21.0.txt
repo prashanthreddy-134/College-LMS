@@ -1,0 +1,8 @@
+BCE LMS v1.21.0 automated test results
+Command: npm test
+Runtime: Node.js v22.16.0
+Tests: 221
+Passed: 221
+Failed: 0
+Skipped: 0
+New coverage: published grade review ownership, duplicate pending request prevention, admin-only decisions, mark bounds, transactional history, student status and decision notification.

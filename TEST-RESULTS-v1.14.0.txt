@@ -1,0 +1,1232 @@
+
+> bce-lms-api@1.14.0 test
+> node --disable-warning=ExperimentalWarning --test test/*.test.js
+
+TAP version 13
+# Subtest: all portal documents declare language and responsive viewport
+ok 1 - all portal documents declare language and responsive viewport
+  ---
+  duration_ms: 1.233905
+  type: 'test'
+  ...
+# Subtest: static form controls have programmatic labels and buttons have accessible names
+ok 2 - static form controls have programmatic labels and buttons have accessible names
+  ---
+  duration_ms: 2.576284
+  type: 'test'
+  ...
+# Subtest: shared stylesheet includes visible keyboard focus and reduced-motion support
+ok 3 - shared stylesheet includes visible keyboard focus and reduced-motion support
+  ---
+  duration_ms: 0.32572
+  type: 'test'
+  ...
+# Subtest: important dynamic status and modal regions expose assistive-technology semantics
+ok 4 - important dynamic status and modal regions expose assistive-technology semantics
+  ---
+  duration_ms: 0.469135
+  type: 'test'
+  ...
+# Subtest: student AI endpoint requires student role
+ok 5 - student AI endpoint requires student role
+  ---
+  duration_ms: 34.493804
+  type: 'test'
+  ...
+# Subtest: student AI fails closed when provider key is not configured
+ok 6 - student AI fails closed when provider key is not configured
+  ---
+  duration_ms: 14.380659
+  type: 'test'
+  ...
+# Subtest: student AI uses server-side provider credentials and returns answer
+ok 7 - student AI uses server-side provider credentials and returns answer
+  ---
+  duration_ms: 12.569916
+  type: 'test'
+  ...
+# Subtest: student AI supports flashcards, summaries, exam preparation and doubt solving modes
+ok 8 - student AI supports flashcards, summaries, exam preparation and doubt solving modes
+  ---
+  duration_ms: 74.907755
+  type: 'test'
+  ...
+# Subtest: AI retrieves only enrolled course modules and returns exact source references
+ok 9 - AI retrieves only enrolled course modules and returns exact source references
+  ---
+  duration_ms: 14.738168
+  type: 'test'
+  ...
+# Subtest: placement AI receives the student placement profile only in placement modes
+ok 10 - placement AI receives the student placement profile only in placement modes
+  ---
+  duration_ms: 13.943762
+  type: 'test'
+  ...
+# Subtest: AI practice quiz returns a validated ungraded quiz with four options per question
+ok 11 - AI practice quiz returns a validated ungraded quiz with four options per question
+  ---
+  duration_ms: 12.935145
+  type: 'test'
+  ...
+# Subtest: AI practice quiz rejects malformed or unsafe quiz structure
+ok 12 - AI practice quiz rejects malformed or unsafe quiz structure
+  ---
+  duration_ms: 12.229274
+  type: 'test'
+  ...
+# Subtest: profiles are private, contact fields are validated, and academic fields cannot be mass-assigned
+ok 13 - profiles are private, contact fields are validated, and academic fields cannot be mass-assigned
+  ---
+  duration_ms: 639.446957
+  type: 'test'
+  ...
+# Subtest: departments and academic terms are administrator-only and validated
+ok 14 - departments and academic terms are administrator-only and validated
+  ---
+  duration_ms: 8.475568
+  type: 'test'
+  ...
+# Subtest: grades are restricted to the class teacher/admin and students see only published own grades
+ok 15 - grades are restricted to the class teacher/admin and students see only published own grades
+  ---
+  duration_ms: 13.244389
+  type: 'test'
+  ...
+# Subtest: announcements fan out to intended recipients; notification reads are owner-scoped
+ok 16 - announcements fan out to intended recipients; notification reads are owner-scoped
+  ---
+  duration_ms: 13.080524
+  type: 'test'
+  ...
+# Subtest: calendar is admin-managed and role-filtered
+ok 17 - calendar is admin-managed and role-filtered
+  ---
+  duration_ms: 4.210793
+  type: 'test'
+  ...
+# Subtest: all new college endpoints require authentication and the UI exposes the new workflows
+ok 18 - all new college endpoints require authentication and the UI exposes the new workflows
+  ---
+  duration_ms: 22.766312
+  type: 'test'
+  ...
+# Subtest: production config requires domain and strong TOTP key
+ok 19 - production config requires domain and strong TOTP key
+  ---
+  duration_ms: 3.209176
+  type: 'test'
+  ...
+# Subtest: private storage rejects partial credentials, HTTP endpoints and malformed bucket names
+ok 20 - private storage rejects partial credentials, HTTP endpoints and malformed bucket names
+  ---
+  duration_ms: 0.539592
+  type: 'test'
+  ...
+# Subtest: valid private storage and email integrations require HTTPS endpoints
+ok 21 - valid private storage and email integrations require HTTPS endpoints
+  ---
+  duration_ms: 0.646392
+  type: 'test'
+  ...
+# Subtest: VAPID keys and Ed25519 certificate keys must be complete and match
+ok 22 - VAPID keys and Ed25519 certificate keys must be complete and match
+  ---
+  duration_ms: 7.837127
+  type: 'test'
+  ...
+# Subtest: AI provider URL must use HTTPS in production
+ok 23 - AI provider URL must use HTTPS in production
+  ---
+  duration_ms: 0.660193
+  type: 'test'
+  ...
+# Subtest: local .env is loaded by npm start command and ignored by Git and Docker
+ok 24 - local .env is loaded by npm start command and ignored by Git and Docker
+  ---
+  duration_ms: 51.615393
+  type: 'test'
+  ...
+# Subtest: frontend and public assets contain no embedded provider credentials or private key blocks
+ok 25 - frontend and public assets contain no embedded provider credentials or private key blocks
+  ---
+  duration_ms: 3.597521
+  type: 'test'
+  ...
+# Subtest: local secret setup writes generated credentials only to owner-private .env and never prints values
+ok 26 - local secret setup writes generated credentials only to owner-private .env and never prints values
+  ---
+  duration_ms: 105.155219
+  type: 'test'
+  ...
+# Subtest: course content drafts are scoped to assigned teachers and hidden from students until published
+ok 27 - course content drafts are scoped to assigned teachers and hidden from students until published
+  ---
+  duration_ms: 611.227954
+  type: 'test'
+  ...
+# Subtest: published content retains the published version while a new revision is edited and reviewed
+ok 28 - published content retains the published version while a new revision is edited and reviewed
+  ---
+  duration_ms: 16.00949
+  type: 'test'
+  ...
+# Subtest: invalid content, missing HTTPS links, and non-admin review decisions are rejected
+ok 29 - invalid content, missing HTTPS links, and non-admin review decisions are rejected
+  ---
+  duration_ms: 4.188609
+  type: 'test'
+  ...
+# Subtest: all three portals expose the integrated course authoring and approval workflow
+ok 30 - all three portals expose the integrated course authoring and approval workflow
+  ---
+  duration_ms: 0.802507
+  type: 'test'
+  ...
+# Subtest: database and containing directory are private on POSIX systems
+ok 31 - database and containing directory are private on POSIX systems
+  ---
+  duration_ms: 197.27623
+  type: 'test'
+  ...
+# Subtest: health probe is public and reveals only liveness, name and version
+ok 32 - health probe is public and reveals only liveness, name and version
+  ---
+  duration_ms: 38.480247
+  type: 'test'
+  ...
+# Subtest: container image runs as a non-root user and keeps secrets out of build files
+ok 33 - container image runs as a non-root user and keeps secrets out of build files
+  ---
+  duration_ms: 0.747624
+  type: 'test'
+  ...
+# Subtest: compose: API is never published to the host, reads a read-only filesystem and drops capabilities
+ok 34 - compose: API is never published to the host, reads a read-only filesystem and drops capabilities
+  ---
+  duration_ms: 0.265329
+  type: 'test'
+  ...
+# Subtest: Caddy terminates TLS for the domain, proxies to the API and sends HSTS
+ok 35 - Caddy terminates TLS for the domain, proxies to the API and sends HSTS
+  ---
+  duration_ms: 0.197637
+  type: 'test'
+  ...
+# Subtest: secrets and data never enter version control or the image
+ok 36 - secrets and data never enter version control or the image
+  ---
+  duration_ms: 0.367994
+  type: 'test'
+  ...
+# Subtest: backup writes a consistent, restorable copy with owner-only permissions
+ok 37 - backup writes a consistent, restorable copy with owner-only permissions
+  ---
+  duration_ms: 7.57926
+  type: 'test'
+  ...
+# Subtest: backup refuses unsafe output paths and missing databases
+ok 38 - backup refuses unsafe output paths and missing databases
+  ---
+  duration_ms: 1.178993
+  type: 'test'
+  ...
+# Subtest: landing page is served with a strict CSP and links to the three portals
+ok 39 - landing page is served with a strict CSP and links to the three portals
+  ---
+  duration_ms: 44.228612
+  type: 'test'
+  ...
+# Subtest: the visual system loads no external resources and respects reduced motion
+ok 40 - the visual system loads no external resources and respects reduced motion
+  ---
+  duration_ms: 0.417037
+  type: 'test'
+  ...
+# Subtest: every console still uses the shared stylesheet and the landing page is reachable
+ok 41 - every console still uses the shared stylesheet and the landing page is reachable
+  ---
+  duration_ms: 24.305302
+  type: 'test'
+  ...
+# Subtest: student UI CSP permits private PDF framing only from the configured storage origin
+ok 42 - student UI CSP permits private PDF framing only from the configured storage origin
+  ---
+  duration_ms: 2.444597
+  type: 'test'
+  ...
+# Subtest: student service worker is served from the student scope with safe notification content
+ok 43 - student service worker is served from the student scope with safe notification content
+  ---
+  duration_ms: 3.502868
+  type: 'test'
+  ...
+# Subtest: PDF ingestion rejects non-PDF, incomplete and oversized payloads before invoking tools
+ok 44 - PDF ingestion rejects non-PDF, incomplete and oversized payloads before invoking tools
+  ---
+  duration_ms: 1.265954
+  type: 'test'
+  ...
+# Subtest: PDF ingestion fails closed when malware scanner is unavailable
+ok 45 - PDF ingestion fails closed when malware scanner is unavailable
+  ---
+  duration_ms: 4.186346
+  type: 'test'
+  ...
+# Subtest: Office Open XML uploads reject invalid archive signatures and unsupported types
+ok 46 - Office Open XML uploads reject invalid archive signatures and unsupported types
+  ---
+  duration_ms: 0.420112
+  type: 'test'
+  ...
+# Subtest: DOCX text extraction scans first, extracts XML text without executing document content
+ok 47 - DOCX text extraction scans first, extracts XML text without executing document content
+  ---
+  duration_ms: 18.918474
+  type: 'test'
+  ...
+# Subtest: PPTX extraction reads slide XML in numeric order and rejects macro/embedded entries
+ok 48 - PPTX extraction reads slide XML in numeric order and rejects macro/embedded entries
+  ---
+  duration_ms: 34.341071
+  type: 'test'
+  ...
+# Subtest: image-only PDFs use bounded OCR after antivirus scanning
+ok 49 - image-only PDFs use bounded OCR after antivirus scanning
+  ---
+  duration_ms: 14.067789
+  type: 'test'
+  ...
+# Subtest: image-only Office documents use isolated, page-bounded conversion and OCR
+ok 50 - image-only Office documents use isolated, page-bounded conversion and OCR
+  ---
+  duration_ms: 19.363874
+  type: 'test'
+  ...
+# Subtest: 1. admin provisions the college: course, teacher and two students
+ok 51 - 1. admin provisions the college: course, teacher and two students
+  ---
+  duration_ms: 627.995619
+  type: 'test'
+  ...
+# Subtest: 2. teacher creates the class and enrols the students
+ok 52 - 2. teacher creates the class and enrols the students
+  ---
+  duration_ms: 16.674649
+  type: 'test'
+  ...
+# Subtest: 3. teacher publishes a module; student completes it; progress is visible
+ok 53 - 3. teacher publishes a module; student completes it; progress is visible
+  ---
+  duration_ms: 13.74589
+  type: 'test'
+  ...
+# Subtest: 4. quiz is graded on the server; students see only their own result
+ok 54 - 4. quiz is graded on the server; students see only their own result
+  ---
+  duration_ms: 25.685151
+  type: 'test'
+  ...
+# Subtest: 5. late assignment is flagged, graded by the teacher, and only the student sees their grade
+ok 55 - 5. late assignment is flagged, graded by the teacher, and only the student sees their grade
+  ---
+  duration_ms: 33.998096
+  type: 'test'
+  ...
+# Subtest: 6. timetable shows the slot; attendance is marked, computed and enforced
+ok 56 - 6. timetable shows the slot; attendance is marked, computed and enforced
+  ---
+  duration_ms: 7.331587
+  type: 'test'
+  ...
+# Subtest: 7. recording is published over https and visible to enrolled students only
+ok 57 - 7. recording is published over https and visible to enrolled students only
+  ---
+  duration_ms: 165.953715
+  type: 'test'
+  ...
+# Subtest: 8. disabling a student or resetting a teacher takes effect immediately
+ok 58 - 8. disabling a student or resetting a teacher takes effect immediately
+  ---
+  duration_ms: 85.482911
+  type: 'test'
+  ...
+# Subtest: 9. logout ends the session
+ok 59 - 9. logout ends the session
+  ---
+  duration_ms: 3.712003
+  type: 'test'
+  ...
+# Subtest: 10. the audit trail covers the whole journey
+ok 60 - 10. the audit trail covers the whole journey
+  ---
+  duration_ms: 1.874088
+  type: 'test'
+  ...
+# Subtest: TOTP matches the RFC 6238 test vectors (SHA-1, 8 digits)
+ok 61 - TOTP matches the RFC 6238 test vectors (SHA-1, 8 digits)
+  ---
+  duration_ms: 1.904595
+  type: 'test'
+  ...
+# Subtest: verification accepts a current code once and never replays it
+ok 62 - verification accepts a current code once and never replays it
+  ---
+  duration_ms: 0.733444
+  type: 'test'
+  ...
+# Subtest: secrets round-trip through base32 and are encrypted at rest with the key
+ok 63 - secrets round-trip through base32 and are encrypted at rest with the key
+  ---
+  duration_ms: 1.220666
+  type: 'test'
+  ...
+# Subtest: configuration refuses production without a strong TOTP key
+ok 64 - configuration refuses production without a strong TOTP key
+  ---
+  duration_ms: 0.747535
+  type: 'test'
+  ...
+# Subtest: a password alone never opens a session; enrolment completes the first sign-in
+ok 65 - a password alone never opens a session; enrolment completes the first sign-in
+  ---
+  duration_ms: 107.805276
+  type: 'test'
+  ...
+# Subtest: after enrolment, the enrolment code cannot be replayed and the token is single-use
+ok 66 - after enrolment, the enrolment code cannot be replayed and the token is single-use
+  ---
+  duration_ms: 61.104114
+  type: 'test'
+  ...
+# Subtest: five wrong codes end the sign-in step; unknown tokens are refused
+ok 67 - five wrong codes end the sign-in step; unknown tokens are refused
+  ---
+  duration_ms: 55.097856
+  type: 'test'
+  ...
+# Subtest: students sign in with a password only; admins can reset a staff member's two-step sign-in
+ok 68 - students sign in with a password only; admins can reset a staff member's two-step sign-in
+  ---
+  duration_ms: 151.978134
+  type: 'test'
+  ...
+# Subtest: VAPID configuration requires a valid matching keypair and subject
+ok 69 - VAPID configuration requires a valid matching keypair and subject
+  ---
+  duration_ms: 1.528339
+  type: 'test'
+  ...
+# Subtest: notification creation queues generic push and dispatcher sends without private notification content
+ok 70 - notification creation queues generic push and dispatcher sends without private notification content
+  ---
+  duration_ms: 79.7407
+  type: 'test'
+  ...
+# Subtest: expired push endpoints are removed and disable preference when no subscriptions remain
+ok 71 - expired push endpoints are removed and disable preference when no subscriptions remain
+  ---
+  duration_ms: 78.31451
+  type: 'test'
+  ...
+# Subtest: push dispatcher fails closed when VAPID credentials are absent
+ok 72 - push dispatcher fails closed when VAPID credentials are absent
+  ---
+  duration_ms: 66.159287
+  type: 'test'
+  ...
+# Subtest: course knowledge is quarantined, requires staff academic review and publication, and is class scoped
+ok 73 - course knowledge is quarantined, requires staff academic review and publication, and is class scoped
+  ---
+  duration_ms: 32.801835
+  type: 'test'
+  ...
+# Subtest: original PDF upload requires a malware scan, stores only extracted text in quarantine, and remains unpublished
+ok 74 - original PDF upload requires a malware scan, stores only extracted text in quarantine, and remains unpublished
+  ---
+  duration_ms: 13.006903
+  type: 'test'
+  ...
+# Subtest: descriptive exam grading is teacher scoped, validates marks and publishes student result
+ok 75 - descriptive exam grading is teacher scoped, validates marks and publishes student result
+  ---
+  duration_ms: 13.880046
+  type: 'test'
+  ...
+# Subtest: placement jobs are published to students and applications/status remain private and validated
+ok 76 - placement jobs are published to students and applications/status remain private and validated
+  ---
+  duration_ms: 13.668569
+  type: 'test'
+  ...
+# Subtest: certificate PDF output is a valid PDF envelope with verification details
+ok 77 - certificate PDF output is a valid PDF envelope with verification details
+  ---
+  duration_ms: 1009.676435
+  type: 'test'
+  ...
+# Subtest: exam expiry worker finalizes expired attempts without waiting for another student request
+ok 78 - exam expiry worker finalizes expired attempts without waiting for another student request
+  ---
+  duration_ms: 16.526507
+  type: 'test'
+  ...
+# Subtest: approved knowledge chunks are indexed with FTS5 and stay synchronized on update/delete
+ok 79 - approved knowledge chunks are indexed with FTS5 and stay synchronized on update/delete
+  ---
+  duration_ms: 13.965941
+  type: 'test'
+  ...
+# Subtest: secure original-file ingestion accepts DOCX/PPTX only through the scanner adapter and keeps them quarantined
+ok 80 - secure original-file ingestion accepts DOCX/PPTX only through the scanner adapter and keeps them quarantined
+  ---
+  duration_ms: 30.09219
+  type: 'test'
+  ...
+# Subtest: Ed25519 certificate signatures detect tampering and legacy certificates remain explicitly unsigned
+ok 81 - Ed25519 certificate signatures detect tampering and legacy certificates remain explicitly unsigned
+  ---
+  duration_ms: 18.477682
+  type: 'test'
+  ...
+# Subtest: certificate QR matrix is standards-compliant and sized within QR version limits
+ok 82 - certificate QR matrix is standards-compliant and sized within QR version limits
+  ---
+  duration_ms: 801.304791
+  type: 'test'
+  ...
+# Subtest: private resume upload validates owner, scans and parses before activating the resume
+ok 83 - private resume upload validates owner, scans and parses before activating the resume
+  ---
+  duration_ms: 588.832974
+  type: 'test'
+  ...
+# Subtest: secure resume attaches to a placement application and is accessible only to placement administrators
+ok 84 - secure resume attaches to a placement application and is accessible only to placement administrators
+  ---
+  duration_ms: 11.62797
+  type: 'test'
+  ...
+# Subtest: placement interview evaluation requires a complete rubric and stores a structured human decision
+ok 85 - placement interview evaluation requires a complete rubric and stores a structured human decision
+  ---
+  duration_ms: 9.114088
+  type: 'test'
+  ...
+# Subtest: failed malware scanning rejects the new resume without replacing the existing active resume
+ok 86 - failed malware scanning rejects the new resume without replacing the existing active resume
+  ---
+  duration_ms: 4.714891
+  type: 'test'
+  ...
+# Subtest: student resume deletion uses a 30-day retention window before object purge
+ok 87 - student resume deletion uses a 30-day retention window before object purge
+  ---
+  duration_ms: 3.328947
+  type: 'test'
+  ...
+# Subtest: question bank enforces assigned teacher scope, validates metadata and supports archive instead of destructive delete
+ok 88 - question bank enforces assigned teacher scope, validates metadata and supports archive instead of destructive delete
+  ---
+  duration_ms: 646.198221
+  type: 'test'
+  ...
+# Subtest: question bank accepts descriptive questions without exposing a fictitious answer key
+ok 89 - question bank accepts descriptive questions without exposing a fictitious answer key
+  ---
+  duration_ms: 1.926788
+  type: 'test'
+  ...
+# Subtest: teacher portal exposes accessible question-bank authoring and archive controls
+ok 90 - teacher portal exposes accessible question-bank authoring and archive controls
+  ---
+  duration_ms: 0.580343
+  type: 'test'
+  ...
+# Subtest: exam builder creates exams from active class question-bank items and keeps answer keys private
+ok 91 - exam builder creates exams from active class question-bank items and keeps answer keys private
+  ---
+  duration_ms: 11.590002
+  type: 'test'
+  ...
+# Subtest: exam management listing includes teacher drafts while students cannot see unpublished exams
+ok 92 - exam management listing includes teacher drafts while students cannot see unpublished exams
+  ---
+  duration_ms: 9.578396
+  type: 'test'
+  ...
+# Subtest: authenticated class SSE streams deliver only participant discussion updates
+ok 93 - authenticated class SSE streams deliver only participant discussion updates
+  ---
+  duration_ms: 577.245072
+  type: 'test'
+  ...
+# Subtest: logout immediately closes the users authenticated event stream
+ok 94 - logout immediately closes the users authenticated event stream
+  ---
+  duration_ms: 6.096099
+  type: 'test'
+  ...
+# Subtest: live event connections are capped per account to prevent resource exhaustion
+ok 95 - live event connections are capped per account to prevent resource exhaustion
+  ---
+  duration_ms: 4.0755
+  type: 'test'
+  ...
+# Subtest: presence endpoint does not expose unrelated class or student presence
+ok 96 - presence endpoint does not expose unrelated class or student presence
+  ---
+  duration_ms: 4.602041
+  type: 'test'
+  ...
+# Subtest: every API route refuses anonymous callers and forged session cookies
+ok 97 - every API route refuses anonymous callers and forged session cookies
+  ---
+  duration_ms: 501.284057
+  type: 'test'
+  ...
+# Subtest: form posts without a JSON content type are refused before authentication
+ok 98 - form posts without a JSON content type are refused before authentication
+  ---
+  duration_ms: 25.534055
+  type: 'test'
+  ...
+# Subtest: students are refused admin and staff routes
+ok 99 - students are refused admin and staff routes
+  ---
+  duration_ms: 9.451054
+  type: 'test'
+  ...
+# Subtest: mass assignment and privilege escalation are blocked
+ok 100 - mass assignment and privilege escalation are blocked
+  ---
+  duration_ms: 158.545502
+  type: 'test'
+  ...
+# Subtest: SQL injection payloads never bypass login, change data, or cause a server error
+ok 101 - SQL injection payloads never bypass login, change data, or cause a server error
+  ---
+  duration_ms: 131.97916
+  type: 'test'
+  ...
+# Subtest: stored markup is returned as inert JSON and the consoles never use HTML sinks or browser storage
+ok 102 - stored markup is returned as inert JSON and the consoles never use HTML sinks or browser storage
+  ---
+  duration_ms: 3.292702
+  type: 'test'
+  ...
+# Subtest: oversized, malformed and wrong-type bodies get clean 4xx errors with no internals
+ok 103 - oversized, malformed and wrong-type bodies get clean 4xx errors with no internals
+  ---
+  duration_ms: 4.936845
+  type: 'test'
+  ...
+# Subtest: fuzzing: no input makes the server fail or leak internals
+ok 104 - fuzzing: no input makes the server fail or leak internals
+  ---
+  duration_ms: 462.986811
+  type: 'test'
+  ...
+# Subtest: session cookies are HttpOnly, SameSite=Strict, server-side and revocable
+ok 105 - session cookies are HttpOnly, SameSite=Strict, server-side and revocable
+  ---
+  duration_ms: 51.002932
+  type: 'test'
+  ...
+# Subtest: production mode adds the Secure flag to session cookies
+ok 106 - production mode adds the Secure flag to session cookies
+  ---
+  duration_ms: 42.341584
+  type: 'test'
+  ...
+# Subtest: expired sessions are rejected and pruned on the next sign-in
+ok 107 - expired sessions are rejected and pruned on the next sign-in
+  ---
+  duration_ms: 231.616955
+  type: 'test'
+  ...
+# Subtest: accounts that must change their password can reach only me, change-password and logout
+ok 108 - accounts that must change their password can reach only me, change-password and logout
+  ---
+  duration_ms: 96.286552
+  type: 'test'
+  ...
+# Subtest: every response carries the security headers; consoles keep a strict CSP
+ok 109 - every response carries the security headers; consoles keep a strict CSP
+  ---
+  duration_ms: 4.14836
+  type: 'test'
+  ...
+# Subtest: static checks: SQL is parameterised and no secrets are written into the code
+ok 110 - static checks: SQL is parameterised and no secrets are written into the code
+  ---
+  duration_ms: 2.788354
+  type: 'test'
+  ...
+# Subtest: a per-IP request budget stops bursts
+ok 111 - a per-IP request budget stops bursts
+  ---
+  duration_ms: 26.56129
+  type: 'test'
+  ...
+# Subtest: spoofed X-Forwarded-For cannot dodge the login limit without a trusted proxy
+ok 112 - spoofed X-Forwarded-For cannot dodge the login limit without a trusted proxy
+  ---
+  duration_ms: 1112.161254
+  type: 'test'
+  ...
+# Subtest: login: generic error for wrong or unknown user; correct login sets HttpOnly SameSite=Strict cookie
+ok 113 - login: generic error for wrong or unknown user; correct login sets HttpOnly SameSite=Strict cookie
+  ---
+  duration_ms: 172.267621
+  type: 'test'
+  ...
+# Subtest: CSRF: cross-site style form posts without JSON content type are rejected
+ok 114 - CSRF: cross-site style form posts without JSON content type are rejected
+  ---
+  duration_ms: 4.080687
+  type: 'test'
+  ...
+# Subtest: security headers and unauthenticated access
+ok 115 - security headers and unauthenticated access
+  ---
+  duration_ms: 2.470155
+  type: 'test'
+  ...
+# Subtest: admin creates a teacher; teacher is gated until the temporary password is changed
+ok 116 - admin creates a teacher; teacher is gated until the temporary password is changed
+  ---
+  duration_ms: 221.685069
+  type: 'test'
+  ...
+# Subtest: admin accounts cannot be created through the API
+ok 117 - admin accounts cannot be created through the API
+  ---
+  duration_ms: 3.991613
+  type: 'test'
+  ...
+# Subtest: five wrong passwords lock the account, even with the right password
+ok 118 - five wrong passwords lock the account, even with the right password
+  ---
+  duration_ms: 236.650672
+  type: 'test'
+  ...
+# Subtest: disabled accounts cannot sign in and lose active sessions
+ok 119 - disabled accounts cannot sign in and lose active sessions
+  ---
+  duration_ms: 125.431963
+  type: 'test'
+  ...
+# Subtest: admin reset issues a new temporary password, revokes old sessions, and blocks self-reset
+ok 120 - admin reset issues a new temporary password, revokes old sessions, and blocks self-reset
+  ---
+  duration_ms: 161.434377
+  type: 'test'
+  ...
+# Subtest: audit log records privileged actions and never stores passwords
+ok 121 - audit log records privileged actions and never stores passwords
+  ---
+  duration_ms: 2.131997
+  type: 'test'
+  ...
+# Subtest: bad JSON gives a clean 400; forged session cookie is rejected
+ok 122 - bad JSON gives a clean 400; forged session cookie is rejected
+  ---
+  duration_ms: 2.193168
+  type: 'test'
+  ...
+# Subtest: admin console is served with a strict CSP and no inline script
+ok 123 - admin console is served with a strict CSP and no inline script
+  ---
+  duration_ms: 38.697102
+  type: 'test'
+  ...
+# Subtest: only whitelisted UI files are served; traversal and unknown paths are refused
+ok 124 - only whitelisted UI files are served; traversal and unknown paths are refused
+  ---
+  duration_ms: 12.237967
+  type: 'test'
+  ...
+# Subtest: the console API works end to end for an admin session
+ok 125 - the console API works end to end for an admin session
+  ---
+  duration_ms: 98.143774
+  type: 'test'
+  ...
+# Subtest: admin adds a course; code is validated and unique; teachers cannot add courses
+ok 126 - admin adds a course; code is validated and unique; teachers cannot add courses
+  ---
+  duration_ms: 226.097345
+  type: 'test'
+  ...
+# Subtest: teacher creates a class; slot, section and term are validated; students cannot create classes
+ok 127 - teacher creates a class; slot, section and term are validated; students cannot create classes
+  ---
+  duration_ms: 183.817603
+  type: 'test'
+  ...
+# Subtest: only the owning teacher or an admin can see or change a class; others get 404
+ok 128 - only the owning teacher or an admin can see or change a class; others get 404
+  ---
+  duration_ms: 184.138685
+  type: 'test'
+  ...
+# Subtest: teacher enrols students: only active student accounts, no duplicates
+ok 129 - teacher enrols students: only active student accounts, no duplicates
+  ---
+  duration_ms: 159.561821
+  type: 'test'
+  ...
+# Subtest: removing a student works; admin can assign a teacher; teachers cannot reassign; delete works
+ok 130 - removing a student works; admin can assign a teacher; teachers cannot reassign; delete works
+  ---
+  duration_ms: 11.82078
+  type: 'test'
+  ...
+# Subtest: audit log records course and class management
+ok 131 - audit log records course and class management
+  ---
+  duration_ms: 3.698042
+  type: 'test'
+  ...
+# Subtest: teacher console is served with the same strict headers
+ok 132 - teacher console is served with the same strict headers
+  ---
+  duration_ms: 13.570621
+  type: 'test'
+  ...
+# Subtest: class scheduling rejects teacher and room overlaps, enrolment enforces timetable conflicts and capacity
+ok 133 - class scheduling rejects teacher and room overlaps, enrolment enforces timetable conflicts and capacity
+  ---
+  duration_ms: 188.530096
+  type: 'test'
+  ...
+# Subtest: teacher adds modules; links must be https; markup in titles is rejected
+ok 134 - teacher adds modules; links must be https; markup in titles is rejected
+  ---
+  duration_ms: 771.976865
+  type: 'test'
+  ...
+# Subtest: enrolled student sees modules with progress; other students and teachers get 404
+ok 135 - enrolled student sees modules with progress; other students and teachers get 404
+  ---
+  duration_ms: 5.209525
+  type: 'test'
+  ...
+# Subtest: student marks modules complete; dashboard shows progress; undo works
+ok 136 - student marks modules complete; dashboard shows progress; undo works
+  ---
+  duration_ms: 8.738993
+  type: 'test'
+  ...
+# Subtest: other teachers and non-enrolled students cannot change modules or progress
+ok 137 - other teachers and non-enrolled students cannot change modules or progress
+  ---
+  duration_ms: 13.279083
+  type: 'test'
+  ...
+# Subtest: owner deletes a module; dashboards show only enrolled classes; staff cannot use the student dashboard
+ok 138 - owner deletes a module; dashboards show only enrolled classes; staff cannot use the student dashboard
+  ---
+  duration_ms: 5.143676
+  type: 'test'
+  ...
+# Subtest: audit log records module and progress actions
+ok 139 - audit log records module and progress actions
+  ---
+  duration_ms: 1.061577
+  type: 'test'
+  ...
+# Subtest: student console is served with strict headers; teacher console has the module form
+ok 140 - student console is served with strict headers; teacher console has the module form
+  ---
+  duration_ms: 7.473871
+  type: 'test'
+  ...
+# Subtest: teacher creates quizzes and assignments; invalid questions and dates are rejected
+ok 141 - teacher creates quizzes and assignments; invalid questions and dates are rejected
+  ---
+  duration_ms: 713.54869
+  type: 'test'
+  ...
+# Subtest: students see questions but never the answer key; outsiders get 404
+ok 142 - students see questions but never the answer key; outsiders get 404
+  ---
+  duration_ms: 2.484817
+  type: 'test'
+  ...
+# Subtest: quiz is graded on the server; validation and one-attempt rule hold
+ok 143 - quiz is graded on the server; validation and one-attempt rule hold
+  ---
+  duration_ms: 10.013912
+  type: 'test'
+  ...
+# Subtest: teacher sees answer keys and submissions; others cannot
+ok 144 - teacher sees answer keys and submissions; others cannot
+  ---
+  duration_ms: 3.567155
+  type: 'test'
+  ...
+# Subtest: assignment: links must be https; late submissions are flagged; teacher grades; resubmission closes after grading
+ok 145 - assignment: links must be https; late submissions are flagged; teacher grades; resubmission closes after grading
+  ---
+  duration_ms: 22.638359
+  type: 'test'
+  ...
+# Subtest: quizzes cannot be graded by hand; owners delete assessments with their submissions
+ok 146 - quizzes cannot be graded by hand; owners delete assessments with their submissions
+  ---
+  duration_ms: 8.783932
+  type: 'test'
+  ...
+# Subtest: audit log records assessment actions; consoles are served with strict headers
+ok 147 - audit log records assessment actions; consoles are served with strict headers
+  ---
+  duration_ms: 7.676362
+  type: 'test'
+  ...
+# Subtest: timetable shows each role only its own classes
+ok 148 - timetable shows each role only its own classes
+  ---
+  duration_ms: 887.245101
+  type: 'test'
+  ...
+# Subtest: attendance: only on the scheduled weekday, never in the future, only enrolled students, valid statuses
+ok 149 - attendance: only on the scheduled weekday, never in the future, only enrolled students, valid statuses
+  ---
+  duration_ms: 45.014865
+  type: 'test'
+  ...
+# Subtest: attendance percentages and the minimum flag are computed; students see only their own
+ok 150 - attendance percentages and the minimum flag are computed; students see only their own
+  ---
+  duration_ms: 5.181583
+  type: 'test'
+  ...
+# Subtest: recordings: https only; enrolled students watch; others get 404; owner deletes
+ok 151 - recordings: https only; enrolled students watch; others get 404; owner deletes
+  ---
+  duration_ms: 13.989582
+  type: 'test'
+  ...
+# Subtest: audit log records attendance and recording actions; consoles include the new sections
+ok 152 - audit log records attendance and recording actions; consoles include the new sections
+  ---
+  duration_ms: 7.790537
+  type: 'test'
+  ...
+# Subtest: presigned object downloads reject traversal keys and insecure endpoints
+ok 153 - presigned object downloads reject traversal keys and insecure endpoints
+  ---
+  duration_ms: 1.007194
+  type: 'test'
+  ...
+# Subtest: exam authoring is restricted to owning teacher/admin and validates the exam definition
+ok 154 - exam authoring is restricted to owning teacher/admin and validates the exam definition
+  ---
+  duration_ms: 581.848596
+  type: 'test'
+  ...
+# Subtest: student exam session randomizes questions/options, autosaves, protects answer keys and submits once
+ok 155 - student exam session randomizes questions/options, autosaves, protects answer keys and submits once
+  ---
+  duration_ms: 13.303709
+  type: 'test'
+  ...
+# Subtest: server finalizes expired exam attempts on the next authenticated API interaction
+ok 156 - server finalizes expired exam attempts on the next authenticated API interaction
+  ---
+  duration_ms: 3.998433
+  type: 'test'
+  ...
+# Subtest: student achievements are computed from real activity and role scoped
+ok 157 - student achievements are computed from real activity and role scoped
+  ---
+  duration_ms: 403.055439
+  type: 'test'
+  ...
+# Subtest: notification preferences are opt-in, validated and private
+ok 158 - notification preferences are opt-in, validated and private
+  ---
+  duration_ms: 8.334496
+  type: 'test'
+  ...
+# Subtest: placement preparation profile is student-owned and validates resume links
+ok 159 - placement preparation profile is student-owned and validates resume links
+  ---
+  duration_ms: 7.381582
+  type: 'test'
+  ...
+# Subtest: browser push subscription is student-owned, HTTPS-only, replaceable and removable
+ok 160 - browser push subscription is student-owned, HTTPS-only, replaceable and removable
+  ---
+  duration_ms: 12.057045
+  type: 'test'
+  ...
+# Subtest: a browser push endpoint cannot be reassigned to another student and device registrations are capped
+ok 161 - a browser push endpoint cannot be reassigned to another student and device registrations are capped
+  ---
+  duration_ms: 170.504154
+  type: 'test'
+  ...
+# Subtest: course materials are visible only to enrolled students and never reveal storage keys
+ok 162 - course materials are visible only to enrolled students and never reveal storage keys
+  ---
+  duration_ms: 530.594996
+  type: 'test'
+  ...
+# Subtest: student file downloads use short-lived HTTPS presigned URLs and fail closed without storage config
+ok 163 - student file downloads use short-lived HTTPS presigned URLs and fail closed without storage config
+  ---
+  duration_ms: 4.619489
+  type: 'test'
+  ...
+# Subtest: staff upload lifecycle scans privately, publishes versions, preserves history and soft-deletes
+ok 164 - staff upload lifecycle scans privately, publishes versions, preserves history and soft-deletes
+  ---
+  duration_ms: 28.714819
+  type: 'test'
+  ...
+# Subtest: a previous published material version can be restored after a replacement
+ok 165 - a previous published material version can be restored after a replacement
+  ---
+  duration_ms: 2.613731
+  type: 'test'
+  ...
+# Subtest: expired private material retention purges objects and metadata only after deadline
+ok 166 - expired private material retention purges objects and metadata only after deadline
+  ---
+  duration_ms: 0.867995
+  type: 'test'
+  ...
+# Subtest: expired staging uploads are swept and cannot remain as abandoned private objects
+ok 167 - expired staging uploads are swept and cannot remain as abandoned private objects
+  ---
+  duration_ms: 0.58498
+  type: 'test'
+  ...
+# Subtest: course material promotion rejects a final object whose persisted digest differs from scanned bytes
+ok 168 - course material promotion rejects a final object whose persisted digest differs from scanned bytes
+  ---
+  duration_ms: 8.524751
+  type: 'test'
+  ...
+# Subtest: risk indicators use transparent academic evidence and never affect student records
+ok 169 - risk indicators use transparent academic evidence and never affect student records
+  ---
+  duration_ms: 30.925915
+  type: 'test'
+  ...
+# Subtest: risk review rejects unsupported outcomes and short notes
+ok 170 - risk review rejects unsupported outcomes and short notes
+  ---
+  duration_ms: 11.531604
+  type: 'test'
+  ...
+# Subtest: risk indicators include recent attendance and published-grade trends without claiming a probability
+ok 171 - risk indicators include recent attendance and published-grade trends without claiming a probability
+  ---
+  duration_ms: 12.882256
+  type: 'test'
+  ...
+# Subtest: student portal exposes extension, doubt discussion and course feedback workflows
+ok 172 - student portal exposes extension, doubt discussion and course feedback workflows
+  ---
+  duration_ms: 2.344657
+  type: 'test'
+  ...
+# Subtest: student workflow rendering uses text nodes and does not introduce unsafe HTML sinks
+ok 173 - student workflow rendering uses text nodes and does not introduce unsafe HTML sinks
+  ---
+  duration_ms: 0.353532
+  type: 'test'
+  ...
+# Subtest: student AI companion exposes tutor, study-plan and practice modes with explicit data consent
+ok 174 - student AI companion exposes tutor, study-plan and practice modes with explicit data consent
+  ---
+  duration_ms: 0.399611
+  type: 'test'
+  ...
+# Subtest: student portal exposes subject analytics, attendance appeals and certificate lifecycle views
+ok 175 - student portal exposes subject analytics, attendance appeals and certificate lifecycle views
+  ---
+  duration_ms: 0.179049
+  type: 'test'
+  ...
+# Subtest: student AI includes extended study tools without removing consent controls
+ok 176 - student AI includes extended study tools without removing consent controls
+  ---
+  duration_ms: 0.137667
+  type: 'test'
+  ...
+# Subtest: student portal exposes server-timed exams, achievements, notification controls and placement preparation
+ok 177 - student portal exposes server-timed exams, achievements, notification controls and placement preparation
+  ---
+  duration_ms: 0.280342
+  type: 'test'
+  ...
+# Subtest: student class view includes secure published material access
+ok 178 - student class view includes secure published material access
+  ---
+  duration_ms: 0.260482
+  type: 'test'
+  ...
+# Subtest: AI practice quiz mode renders a browser-scored ungraded quiz without HTML injection
+ok 179 - AI practice quiz mode renders a browser-scored ungraded quiz without HTML injection
+  ---
+  duration_ms: 0.323917
+  type: 'test'
+  ...
+# Subtest: student placement board, application tracking and downloadable certificates are exposed
+ok 180 - student placement board, application tracking and downloadable certificates are exposed
+  ---
+  duration_ms: 0.467984
+  type: 'test'
+  ...
+# Subtest: teacher portal exposes exam grading and reviewed knowledge ingestion controls
+ok 181 - teacher portal exposes exam grading and reviewed knowledge ingestion controls
+  ---
+  duration_ms: 0.627344
+  type: 'test'
+  ...
+# Subtest: admin portal exposes certificate issuance and placement management
+ok 182 - admin portal exposes certificate issuance and placement management
+  ---
+  duration_ms: 1.200425
+  type: 'test'
+  ...
+# Subtest: teacher portal exposes private material upload, review, version restore and retention controls
+ok 183 - teacher portal exposes private material upload, review, version restore and retention controls
+  ---
+  duration_ms: 0.494263
+  type: 'test'
+  ...
+# Subtest: student and admin portals expose private resume upload and structured placement evaluation
+ok 184 - student and admin portals expose private resume upload and structured placement evaluation
+  ---
+  duration_ms: 0.422135
+  type: 'test'
+  ...
+# Subtest: student and teacher class discussion consoles subscribe to authenticated live updates
+ok 185 - student and teacher class discussion consoles subscribe to authenticated live updates
+  ---
+  duration_ms: 0.222786
+  type: 'test'
+  ...
+# Subtest: admin portal exposes college-configurable certificate eligibility criteria and blocks failed-policy approvals
+ok 186 - admin portal exposes college-configurable certificate eligibility criteria and blocks failed-policy approvals
+  ---
+  duration_ms: 0.364278
+  type: 'test'
+  ...
+# Subtest: student, teacher and admin portals expose human-reviewed learning-support indicators
+ok 187 - student, teacher and admin portals expose human-reviewed learning-support indicators
+  ---
+  duration_ms: 0.755537
+  type: 'test'
+  ...
+# Subtest: student course materials include a private in-app PDF reader with safe lifecycle controls
+ok 188 - student course materials include a private in-app PDF reader with safe lifecycle controls
+  ---
+  duration_ms: 0.181453
+  type: 'test'
+  ...
+# Subtest: student and teacher portals expose class presence and unread discussion indicators
+ok 189 - student and teacher portals expose class presence and unread discussion indicators
+  ---
+  duration_ms: 0.321243
+  type: 'test'
+  ...
+# Subtest: admin placement portal exposes advisory resume skill matching without automated selection
+ok 190 - admin placement portal exposes advisory resume skill matching without automated selection
+  ---
+  duration_ms: 0.128293
+  type: 'test'
+  ...
+# Subtest: VAPID key generation produces a matching P-256 key pair and rejects mismatches
+ok 191 - VAPID key generation produces a matching P-256 key pair and rejects mismatches
+  ---
+  duration_ms: 1.953689
+  type: 'test'
+  ...
+# Subtest: VAPID JWT is ES256 signed for the exact push-service origin
+ok 192 - VAPID JWT is ES256 signed for the exact push-service origin
+  ---
+  duration_ms: 3.185872
+  type: 'test'
+  ...
+# Subtest: Web Push encrypts payload into an aes128gcm record and posts only to allowed push endpoints
+ok 193 - Web Push encrypts payload into an aes128gcm record and posts only to allowed push endpoints
+  ---
+  duration_ms: 4.140487
+  type: 'test'
+  ...
+# Subtest: extension requests are private to student and scoped to the assigned teacher; decisions are one-time
+ok 194 - extension requests are private to student and scoped to the assigned teacher; decisions are one-time
+  ---
+  duration_ms: 683.149148
+  type: 'test'
+  ...
+# Subtest: doubt threads and replies cannot be read by unenrolled students or unrelated teachers
+ok 195 - doubt threads and replies cannot be read by unenrolled students or unrelated teachers
+  ---
+  duration_ms: 7.839351
+  type: 'test'
+  ...
+# Subtest: course feedback is one submission per enrolled student and aggregate comments are not exposed to admin
+ok 196 - course feedback is one submission per enrolled student and aggregate comments are not exposed to admin
+  ---
+  duration_ms: 5.238509
+  type: 'test'
+  ...
+# Subtest: student analytics, attendance correction requests and certificate requests are owner-scoped
+ok 197 - student analytics, attendance correction requests and certificate requests are owner-scoped
+  ---
+  duration_ms: 12.555524
+  type: 'test'
+  ...
+# Subtest: attendance appeals and certificate requests have authorized, one-time staff decisions
+ok 198 - attendance appeals and certificate requests have authorized, one-time staff decisions
+  ---
+  duration_ms: 683.509063
+  type: 'test'
+  ...
+# Subtest: course knowledge notes require owning-teacher review and publication before enrolled students can see them
+ok 199 - course knowledge notes require owning-teacher review and publication before enrolled students can see them
+  ---
+  duration_ms: 69.653397
+  type: 'test'
+  ...
+# Subtest: placement opportunities, applications and administrator status workflow are integrated
+ok 200 - placement opportunities, applications and administrator status workflow are integrated
+  ---
+  duration_ms: 9.941254
+  type: 'test'
+  ...
+# Subtest: descriptive exam grading and re-evaluation work through authenticated application routes
+ok 201 - descriptive exam grading and re-evaluation work through authenticated application routes
+  ---
+  duration_ms: 19.820505
+  type: 'test'
+  ...
+# Subtest: college-configured certificate eligibility blocks ineligible issuance and permits eligible students
+ok 202 - college-configured certificate eligibility blocks ineligible issuance and permits eligible students
+  ---
+  duration_ms: 8.654757
+  type: 'test'
+  ...
+# Subtest: doubt unread counts are per participant and are cleared when the thread is opened
+ok 203 - doubt unread counts are per participant and are cleared when the thread is opened
+  ---
+  duration_ms: 12.412053
+  type: 'test'
+  ...
+1..203
+# tests 203
+# suites 0
+# pass 203
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8800.320401

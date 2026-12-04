@@ -1,0 +1,10 @@
+BCE LMS v1.22.0
+Release type: Production migration foundation
+Hosting target: Cloudflare Pages + Cloudflare Workers
+Database target: Supabase PostgreSQL
+Domain: Deferred
+Legacy baseline: v1.21.0 preserved
+Automated tests: 224 passed / 0 failed
+Production deployment: Not performed
+Prisma full-schema parity: Not complete
+Secrets: No production credentials included

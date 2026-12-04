@@ -1,0 +1,9 @@
+BCE LMS Release v1.16.0
+Base: BCE-LMS-Complete-v1.15.0
+Increment: Teacher AI drafting assistant
+Schema: no schema changes
+Data safety: no database or student records modified
+AI: teacher-only, assigned-class scoped, consent-gated, rate-limited, review-only
+Automated tests: 209 passed, 0 failed
+Syntax checks: src/ai.js and public/teacher/app.js passed
+Live AI provider, PostgreSQL migration, WAF, DAST, penetration, restore and production deployment checks: not executed; remain open

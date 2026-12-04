@@ -1,0 +1,32 @@
+node_modules/
+data/
+backups/
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+*.p12
+*.pfx
+__pycache__/
+*.py[cod]
+
+# Local backups and packaged archives
+backup-before-navigation-update/
+*.zip
+
+# Local databases and uploaded user data
+data/
+backups/
+*.db
+*.sqlite
+*.sqlite3
+
+# Local credentials
+.env
+.env.*
+!.env.example
+packages/database/.env

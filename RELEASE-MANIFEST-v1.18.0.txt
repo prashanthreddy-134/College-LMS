@@ -1,0 +1,8 @@
+BCE LMS v1.18.0 release manifest
+Runtime: Node.js >=22.13
+Database: SQLite (current runtime)
+Automated tests: 214 passed, 0 failed
+AI modules: Student AI, Teacher AI, Admin AI aggregate insights
+Admin AI privacy: aggregate-only; cohorts <5 suppressed; no student identifiers or individual academic records sent
+Production status: NOT PRODUCTION READY
+Known blockers: React/Express/PostgreSQL/Prisma migration; live provider validation; Cloudflare WAF/origin controls; browser E2E; accessibility audit; SAST/DAST; independent penetration test; backup restore/rollback drill; remaining academic admin workflows; institutional acceptance

@@ -1,0 +1,9 @@
+BCE LMS v1.16.0 automated test results
+Runtime: Node.js v22.16.0
+Command: npm test
+Tests: 209
+Passed: 209
+Failed: 0
+Skipped: 0
+Duration: approximately 10 seconds
+Coverage note: automated unit/API/UI-static regression evidence only; not a browser E2E suite, live-provider validation, penetration test, or production readiness certification.

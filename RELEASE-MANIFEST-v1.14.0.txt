@@ -1,0 +1,8 @@
+BCE LMS Release v1.14.0
+Base: BCE-LMS-Integrated-Phase1-Phase2-v1.13.0
+Runtime/database/data: preserved; no schema migration or database mutation in this release
+Changes: additive security documentation and CI security workflow/configuration
+Baseline tests: 203 passed, 0 failed
+JavaScript syntax checks: passed
+GitHub Actions execution: not run in this environment
+Production WAF/DAST/penetration/restore checks: open

@@ -1,0 +1,18 @@
+rules:
+  - id: lms-no-dangerous-html-sink
+    message: Avoid unsafe HTML injection. Prefer textContent or a reviewed sanitizer.
+    severity: ERROR
+    languages: [javascript, typescript]
+    pattern: $EL.innerHTML = $VALUE
+  - id: lms-no-dynamic-code
+    message: Dynamic code execution is prohibited for untrusted application data.
+    severity: ERROR
+    languages: [javascript, typescript]
+    pattern-either:
+      - pattern: eval($X)
+      - pattern: new Function(...)
+  - id: lms-no-hardcoded-private-key
+    message: Do not commit private key material.
+    severity: ERROR
+    languages: [generic]
+    pattern-regex: '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----'

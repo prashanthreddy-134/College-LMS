@@ -1,0 +1,10 @@
+BCE LMS Integrated Phase 1 + Phase 2 v1.13.0
+Runtime: Node.js >=22.13
+Verified runtime: Node.js 22.16.0
+Test command: npm test
+Automated tests: 203 passed, 0 failed
+JavaScript syntax: passed for src, scripts, test and public assets
+Additional randomized validation: 2,000/2,000 generated VAPID P-256 key pairs validated
+Included: question-bank exam builder, exam draft/publish lifecycle, class capacity, teacher/room/student schedule conflict checks, additive SQLite migration and regression tests
+Excluded: .env, database files, private keys, node_modules, .git and local runtime data
+Not certified: PostgreSQL/Prisma migration, Docker build/runtime, production restore, external security testing, production deployment

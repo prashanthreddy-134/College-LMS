@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// This schema maps the five existing public Supabase tables exactly.
+// It intentionally does not create or rename tables. Extend it only after
+// reviewing the existing database and planning additive migrations.
+
+model Profile {
+  id            String   @id @db.Uuid
+  fullName      String   @map("full_name") @db.Text
+  email         String   @db.Text
+  role          String   @db.Text
+  departmentId  String?  @map("department_id") @db.Uuid
+  studentId     String?  @map("student_id") @db.Text
+  accountStatus String   @default("invited") @map("account_status") @db.Text
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  department       Department? @relation(fields: [departmentId], references: [id])
+  taughtCourses    Course[]     @relation("CourseTeacher")
+  enrollments      Enrollment[] @relation("EnrollmentStudent")
+  auditEventsActor AuditLog[]   @relation("AuditActor")
+  auditEventsTarget AuditLog[]  @relation("AuditTarget")
+
+  @@map("profiles")
+}
+
+model Department {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name      String   @db.Text
+  code      String   @db.Text
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  profiles Profile[]
+  courses  Course[]
+
+  @@map("departments")
+}
+
+model Course {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  courseCode  String   @map("course_code") @db.Text
+  title       String   @db.Text
+  description String?  @db.Text
+  departmentId String? @map("department_id") @db.Uuid
+  teacherId   String?  @map("teacher_id") @db.Uuid
+  isPublished Boolean  @default(false) @map("is_published")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  department Department?  @relation(fields: [departmentId], references: [id])
+  teacher    Profile?     @relation("CourseTeacher", fields: [teacherId], references: [id])
+  enrollments Enrollment[]
+
+  @@map("courses")
+}
+
+model Enrollment {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  courseId   String   @map("course_id") @db.Uuid
+  studentId  String   @map("student_id") @db.Uuid
+  status     String   @default("active") @db.Text
+  enrolledAt DateTime @default(now()) @map("enrolled_at") @db.Timestamptz(6)
+
+  course  Course  @relation(fields: [courseId], references: [id])
+  student Profile @relation("EnrollmentStudent", fields: [studentId], references: [id])
+
+  @@map("enrollments")
+}
+
+model AuditLog {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorId      String?  @map("actor_id") @db.Uuid
+  action       String   @db.Text
+  targetUserId String?  @map("target_user_id") @db.Uuid
+  metadata     Json     @default("{}") @db.JsonB
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  actor      Profile? @relation("AuditActor", fields: [actorId], references: [id])
+  targetUser Profile? @relation("AuditTarget", fields: [targetUserId], references: [id])
+
+  @@map("audit_logs")
+}

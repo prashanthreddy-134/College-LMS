@@ -1,0 +1,6 @@
+BCE LMS v1.17.0
+
+Student AI: academic progress coach, assignment/deadline planner, quick-start prompts.
+Teacher AI: review-only lesson plan, question, rubric and feedback drafts.
+Verification: Node.js v22.16.0; npm test 211/211 passed; JavaScript syntax checks passed.
+Release status: NOT PRODUCTION READY; see COMPLETION-STATUS-v1.17.0.md.

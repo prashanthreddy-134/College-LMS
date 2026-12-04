@@ -1,0 +1,7 @@
+Release: BCE LMS v1.21.0
+Runtime: Node.js >=22.13
+Database: SQLite (existing runtime; no PostgreSQL migration claimed)
+Frontend: plain HTML/CSS/JavaScript (existing runtime; no React migration claimed)
+Backend: Node native HTTP (existing runtime; no Express migration claimed)
+Tests: 221 passed, 0 failed
+Production readiness: NOT READY

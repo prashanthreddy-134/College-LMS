@@ -1,0 +1,8 @@
+SQLite additive migration check — v1.9.1
+Source: disposable copy of /mnt/data/BCE-LMS-original-preserved.db
+Original preserved database SHA-256: 65c787e5765b0adb4be4a1c8c74452ac3f2886818aa5849708d1d5ee90f17d90
+Migrated-copy PRAGMA integrity_check: ok
+Total SQLite tables: 50 (45 application tables + 5 FTS5 virtual/internal tables)
+Preserved records on migrated copy: users=3, sessions=3, audit_log=14
+No source/original DB file is included in this release.
+The React/Express/PostgreSQL/Prisma migration is NOT performed by this SQLite additive migration.

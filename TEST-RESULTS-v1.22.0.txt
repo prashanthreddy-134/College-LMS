@@ -1,0 +1,12 @@
+BCE LMS v1.22.0 test run
+Command: npm test
+Runtime: Node.js v22.16.0
+Date: 2026-12-03
+Tests: 224
+Passed: 224
+Failed: 0
+Skipped: 0
+
+Coverage includes the preserved v1.21.0 legacy application regression suite plus migration workspace existence, browser bundle secret exposure, and Worker health/server-secret configuration checks.
+
+Not covered by this run: Vite production build, Worker runtime/typecheck, Prisma CLI validation, Supabase connection, PostgreSQL migration execution, browser-driven E2E, Cloudflare deployment, production WAF behavior, or live external provider integration.

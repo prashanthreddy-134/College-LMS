@@ -1,0 +1,10 @@
+BCE LMS v1.19.0 release manifest
+Runtime: Node.js >=22.13
+Database: SQLite (current runtime)
+Frontend: server-served HTML/CSS/JavaScript (current runtime)
+AI modules: Student AI, Teacher AI, Admin AI aggregate insights
+Admin operations: timetable editor; bulk student allocation with preview/commit
+Automated tests: 217 passed, 0 failed
+Syntax checks: changed JavaScript files passed
+Production status: NOT PRODUCTION READY
+Known blockers: React/Vite/Tailwind + Express/PostgreSQL/Prisma migration; production data migration rehearsal; live AI/storage/email/push/malware scanning validation; Cloudflare WAF/DDoS/origin lockdown; browser E2E; accessibility audit; SAST/DAST; independent penetration test; backup restore and rollback drills; complete remaining institutional workflows; college acceptance.

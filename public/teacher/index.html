@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BCE LMS · Teacher console</title>
+<link rel="stylesheet" href="/admin/styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+
+<section id="signin" class="wrap" hidden>
+  <div class="glass panel narrow">
+    <div class="scene" aria-hidden="true"><div class="cube"><b class="f1"></b><b class="f2"></b><b class="f3"></b><b class="f4"></b><b class="f5"></b><b class="f6"></b></div></div>
+    <p class="muted">Brindavan College of Engineering</p>
+    <h1>Teacher sign-in</h1>
+    <div id="sessionRecovery" class="glass card" hidden></div>
+    <form id="loginForm" class="stack">
+      <label>Username <input name="username" autocomplete="username" required maxlength="20"></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <button>Sign in</button>
+    </form>
+  </div>
+</section>
+
+<section id="changePw" class="wrap" hidden>
+  <div class="glass panel narrow">
+    <h1>Set a new password</h1>
+    <p class="muted">Choose your own password before continuing. Use 10 or more characters.</p>
+    <form id="pwForm" class="stack">
+      <label>Temporary password <input name="currentPassword" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <label>New password <input name="newPassword" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></label>
+      <label>Repeat new password <input name="repeat" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></label>
+      <button>Save password</button>
+    </form>
+  </div>
+</section>
+
+<section id="mfa" class="wrap" hidden>
+  <div class="glass panel narrow">
+    <h1 id="mfaTitle"></h1>
+    <p class="muted" id="mfaHelp"></p>
+    <p class="cred" id="mfaKey" hidden></p>
+    <form id="mfaForm" class="stack">
+      <label>Six-digit code <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required maxlength="6"></label>
+      <button>Confirm</button>
+    </form>
+    <button class="ghost" id="mfaCancel" type="button">Back to sign-in</button>
+  </div>
+</section>
+<div id="shell" class="shell" hidden>
+  <aside class="glass side">
+    <p class="brand">BCE Teaching</p>
+    <nav aria-label="Sections">
+      <button data-view="overview">Overview</button>
+      <button data-view="classes">Classes</button>
+    </nav>
+    <div class="who"><span id="who"></span><button class="ghost" data-logout>Sign out</button></div>
+  </aside>
+  <main>
+    <section id="v-overview">
+      <header class="ph"><h1>Overview</h1></header>
+      <div id="stats" class="stats"></div>
+      <h2>Weekly timetable</h2>
+      <div id="timetable" class="week"></div>
+      
+      <h2>Today's classes</h2>
+      <div id="today" class="glass list"></div>
+      <h2>My notifications</h2><div id="teacherNotifications" class="glass list"></div>
+      <h2>Descriptive exam grading queue</h2><div id="teacherExamReviewQueue" class="cards"></div>
+      <h2>Student exam re-evaluation requests</h2><div id="teacherExamAppeals" class="cards"></div>
+      <h2>Academic calendar</h2><div id="teacherCalendar" class="glass list"></div>
+      <h2>AI teaching assistant</h2>
+      <p class="muted">Generate lesson plans, question drafts, rubrics and feedback drafts for your assigned classes. Nothing is published automatically.</p>
+      <form id="teacherAiForm" class="glass form">
+        <label>Assigned class <select name="classId" required></select></label>
+        <label>Draft type <select name="mode"><option value="lesson-plan">Lesson plan</option><option value="question-draft">Practice questions</option><option value="rubric">Assessment rubric</option><option value="feedback-draft">Feedback draft</option></select></label>
+        <label>Instructions <textarea name="prompt" required minlength="3" maxlength="2000" rows="3" placeholder="Topic, learner level, outcomes, constraints and desired format"></textarea></label>
+        <label class="check"><input name="consent" type="checkbox" required> I will not include student personal or sensitive information, and I approve sending this prompt to the configured AI provider.</label>
+        <button>Generate draft</button>
+      </form>
+      <div id="teacherAiResult" class="glass list" aria-live="polite">AI drafts will appear here for teacher review.</div>
+      <h2>Class announcement</h2>
+      <form id="teacherAnnouncementForm" class="glass form">
+        <label>Class <select name="classId" required></select></label>
+        <label>Title <input name="title" required maxlength="120"></label>
+        <label>Message <textarea name="body" required maxlength="2000"></textarea></label>
+        <button>Publish to class</button>
+      </form>
+    </section>
+
+    <section id="v-classes" hidden>
+      <header class="ph"><h1>Classes</h1><p class="muted">Create a section for a course, set its weekly slot, and add enrolled students.</p></header>
+      <form id="courseForm" class="glass form" hidden>
+        <label>Course code <input name="code" required maxlength="15" placeholder="CS301"></label>
+        <label>Course title <input name="title" required maxlength="120"></label>
+        <button>Add course</button>
+      </form>
+      <form id="classForm" class="glass form">
+        <label>Course <select name="courseId" required></select></label>
+        <label>Section <input name="section" required maxlength="6" placeholder="A"></label>
+        <label>Term <input name="term" required maxlength="30" placeholder="2026 Odd"></label>
+        <label>Day <select name="day"><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option></select></label>
+        <label>Time <input name="time" required maxlength="11" placeholder="09:00-10:00"></label>
+        <label>Room <input name="room" required maxlength="20"></label>
+        <label>Student capacity <input name="capacity" type="number" min="1" max="500" value="60" required></label>
+        <label id="teacherField" hidden>Teacher username (admin only) <input name="teacherUsername" maxlength="30"></label>
+        <button>Create class</button>
+      </form>
+      <div class="glass tablewrap">
+        <table>
+          <thead><tr><th>Course</th><th>Section</th><th>Term</th><th>Slot</th><th>Room</th><th>Teacher</th><th>Students</th><th>Unread</th><th></th></tr></thead>
+          <tbody id="classRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="v-detail" hidden>
+      <header class="ph"><h1 id="dTitle"></h1><p class="muted" id="dMeta"></p></header>
+      <h2>Student learning-support indicators</h2><p class="muted">Use these trends to offer support. The score is a heuristic, not a prediction or probability.</p><div id="classStudentRisk" class="cards"></div><h3>Support review history</h3><div id="classRiskReviews" class="glass list"></div>
+      <form id="addStudentForm" class="glass form">
+        <label>Student username <input name="username" required maxlength="30" placeholder="S20261234"></label>
+        <button>Add student</button>
+      </form>
+      <div class="glass tablewrap">
+        <table>
+          <thead><tr><th>Name</th><th>Username</th><th>Status</th><th></th></tr></thead>
+          <tbody id="rosterRows"></tbody>
+        </table>
+      </div>
+      <h2>Assignment extension requests</h2><div id="teacherExtensionRequests" class="glass list"></div>
+      <h2>Attendance</h2>
+      <form id="attendanceForm" class="glass form">
+        <label>Session date <input name="date" type="date" required></label>
+        <button>Mark attendance for this date</button>
+      </form>
+      <div id="attendanceBox" class="glass list"></div>
+      <div id="attendanceSummary" class="glass list"></div>
+      <h2>Recordings</h2>
+      <form id="recordingForm" class="glass form">
+        <label>Title <input name="title" required maxlength="120"></label>
+        <label>Recording link (https) <input name="url" required maxlength="300" placeholder="https://"></label>
+        <label>Recorded on <input name="recordedOn" type="date"></label>
+        <button>Add recording</button>
+      </form>
+      <div id="recordingList" class="glass list"></div>
+      <h2>Quizzes and assignments</h2>
+      <form id="assessForm" class="glass form">
+        <label>Type <select name="kind"><option value="quiz">Quiz (auto-graded)</option><option value="assignment">Assignment (you grade)</option></select></label>
+        <label>Title <input name="title" required maxlength="120"></label>
+        <label>Due date <input name="dueDate" type="date"></label>
+        <label>Max marks <input name="maxMarks" type="number" min="1" max="100" value="100"></label>
+        <label>Instructions <textarea name="instructions" maxlength="2000"></textarea></label>
+        <label>Quiz questions, one per line: Question | A | B | C | D | correct (1-4) <textarea name="questions" maxlength="8000"></textarea></label>
+        <button>Publish</button>
+      </form>
+      <div id="assessList" class="glass list"></div>
+      <h2>Central question bank</h2>
+      <p class="muted">Create reusable, class-scoped questions with topic, difficulty, learning outcome and tags. Archived questions remain in the audit/history list and are not hard-deleted.</p>
+      <form id="questionBankForm" class="glass form stack">
+        <label>Question type <select name="questionType"><option value="mcq">Multiple choice</option><option value="descriptive">Descriptive</option></select></label>
+        <label>Question <textarea name="prompt" required minlength="5" maxlength="2000"></textarea></label>
+        <label>Options (one per line, MCQ only) <textarea name="options" maxlength="3000" rows="4"></textarea></label>
+        <label>Correct option number (1–6, MCQ only) <input name="correctOption" type="number" min="1" max="6" value="1"></label>
+        <label>Marks <input name="marks" type="number" min="0.5" max="100" step="0.5" value="1" required></label>
+        <label>Topic <input name="topic" maxlength="120"></label>
+        <label>Difficulty <select name="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label>
+        <label>Learning outcome <input name="learningOutcome" maxlength="500"></label>
+        <label>Tags (comma-separated) <input name="tags" maxlength="500" placeholder="networking, protocols"></label>
+        <button>Save question</button>
+      </form>
+      <div id="questionBankList" class="glass list"></div>
+      <h2>Exam builder</h2>
+      <p class="muted">Select active questions from this class bank. The server snapshots the selected questions and randomizes question and MCQ option order for each student attempt. Exam timing is enforced by the server.</p>
+      <form id="examForm" class="glass form stack">
+        <label>Exam title <input name="title" required minlength="3" maxlength="120"></label>
+        <label>Instructions <textarea name="instructions" maxlength="3000"></textarea></label>
+        <label>Opens at (your local time) <input name="opensAt" type="datetime-local" required></label>
+        <label>Closes at (your local time) <input name="closesAt" type="datetime-local" required></label>
+        <label>Duration (minutes) <input name="durationMinutes" type="number" min="1" max="360" value="60" required></label>
+        <label>Maximum attempts <input name="maxAttempts" type="number" min="1" max="5" value="1" required></label>
+        <label><input name="published" type="checkbox" checked> Publish when created</label>
+        <button>Create exam from selected questions</button>
+      </form>
+      <div id="examList" class="glass list"></div>
+      <h2>Gradebook</h2>
+      <form id="gradeForm" class="glass form">
+        <label>Student <select name="username" required></select></label>
+        <label>Category <select name="category"><option value="internal">Internal</option><option value="lab">Lab</option><option value="exam">Exam</option><option value="project">Project</option><option value="other">Other</option></select></label>
+        <label>Assessment title <input name="title" required maxlength="120"></label>
+        <label>Marks <input name="marks" type="number" min="0" step="0.5" required></label>
+        <label>Maximum marks <input name="maxMarks" type="number" min="0.5" step="0.5" value="20" required></label>
+        <button>Save unpublished grade</button>
+      </form>
+      <div id="gradeList" class="glass list"></div>
+      <h2>Private course material library</h2>
+      <p class="muted">Upload PDF, DOCX or PPTX directly to private object storage. Every upload is scanned before staff publication. Replacements retain previous versions; deletion hides a file immediately and starts a 30-day retention period.</p>
+      <form id="materialUploadForm" class="glass form stack">
+        <label>Material title <input name="title" required minlength="3" maxlength="120"></label>
+        <label>Description <textarea name="description" maxlength="500"></textarea></label>
+        <label>File (PDF, DOCX or PPTX; max 8 MB) <input name="file" type="file" accept=".pdf,.docx,.pptx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation" required></label>
+        <label>Replace existing material (optional) <select name="replaceMaterialId"><option value="">Create new material</option></select></label>
+        <button>Upload privately and submit for scan</button>
+      </form>
+      <div id="materialLibrary" class="glass list"></div>
+      <h2>Live student questions</h2>
+      <p class="muted">Questions and replies update live while this class is open.</p>
+      <p id="teacherDoubtPresence" class="muted" aria-live="polite">Checking class presence…</p>
+      <div id="teacherDoubts" class="cards" aria-live="polite"></div>
+      <h2>AI course knowledge notes</h2>
+      <p class="muted">Paste extracted course text here. Notes remain private until reviewed and published. This form does not upload or scan original PDF/PPT/DOCX files.</p>
+      <form id="knowledgeForm" class="glass form stack">
+        <label>Document title <input name="title" required minlength="3" maxlength="160"></label>
+        <label>Source label (optional) <input name="sourceName" maxlength="180" placeholder="Unit 2 notes / textbook chapter"></label>
+        <label>Extracted text <textarea name="extractedText" required minlength="80" maxlength="12000" rows="8"></textarea></label>
+        <button>Save knowledge notes for review</button>
+      </form>
+      <form id="knowledgePdfForm" class="glass form stack">
+        <h3>Upload original PDF (max 8 MB)</h3>
+        <label>PDF title <input name="title" required minlength="3" maxlength="160"></label>
+        <label>Course document (PDF, DOCX or PPTX) <input name="file" type="file" accept=".pdf,.docx,.pptx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation" required></label>
+        <p class="muted">The server verifies the PDF signature, requires a working malware scanner, extracts text, and keeps the result quarantined until academic review. Scanned image-only PDFs need OCR before upload.</p>
+        <button>Scan and submit PDF for review</button>
+      </form>
+      <div id="knowledgeDocuments" class="glass list"></div>
+      <h2>Learning modules</h2>
+      <form id="moduleForm" class="glass form">
+        <label>Title <input name="title" required maxlength="120"></label>
+        <label>Link (https only, optional) <input name="link" maxlength="300" placeholder="https://"></label>
+        <label>Description <textarea name="body" maxlength="1000"></textarea></label>
+        <button>Add module</button>
+      </form>
+      <div id="moduleList" class="glass list"></div>
+      <h2>Course content authoring</h2>
+      <p class="muted">Create or revise course lessons, readings, videos and links. Student access changes only after administrator approval.</p>
+      <form id="courseContentForm" class="glass form stack">
+        <label>Title <input name="title" required minlength="3" maxlength="160"></label>
+        <label>Content type <select name="contentType"><option value="lesson">Lesson</option><option value="reading">Reading</option><option value="video">Video</option><option value="link">Link</option></select></label>
+        <label>Content / notes <textarea name="body" maxlength="12000" rows="5"></textarea></label>
+        <label>Resource URL (HTTPS only) <input name="resourceUrl" type="url" maxlength="500" placeholder="https://"></label>
+        <label>Change note <input name="changeNote" maxlength="500" placeholder="What changed in this revision?"></label>
+        <div><button id="saveCourseContent">Save draft</button> <button class="ghost" id="cancelCourseContentEdit" type="button" hidden>Cancel edit</button></div>
+      </form>
+      <div id="courseContentList" class="glass list"></div>
+      <p>
+        <button class="ghost" data-view="classes">Back to classes</button>
+        <button class="ghost" id="deleteClass">Delete class</button>
+      </p>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
+<script src="workspace-nav.js" defer></script>
+</body>
+</html>

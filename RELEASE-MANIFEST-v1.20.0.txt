@@ -1,0 +1,7 @@
+Release: BCE LMS v1.20.0
+Runtime: Node.js >=22.13
+Database: SQLite (existing runtime)
+Tests: 220 passed, 0 failed
+New capability: Academic summary + grade/attendance CSV exports
+Security: Role-scoped reports, strict date validation, audit logging, CSV formula-injection mitigation
+Production readiness: NOT READY

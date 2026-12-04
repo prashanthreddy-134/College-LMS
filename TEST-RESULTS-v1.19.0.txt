@@ -1,0 +1,15 @@
+BCE LMS v1.19.0 automated verification
+Runtime: Node.js v22.16.0
+Command: npm test
+Result: 217 passed, 0 failed, 0 skipped
+Syntax checks:
+- node --check src/app.js: PASS
+- node --check src/classes.js: PASS
+- node --check public/admin/app.js: PASS
+New integration coverage:
+- Admin-only institutional timetable editing
+- Teacher/room conflict rejection
+- Bulk allocation preview has no side effects
+- Bulk allocation commit is atomic and rejects invalid students
+- Admin UI exposes timetable and bulk allocation workflows
+Package status: NOT PRODUCTION READY

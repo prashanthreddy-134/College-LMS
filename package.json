@@ -1,0 +1,17 @@
+{
+  "name": "bce-lms-api",
+  "version": "1.21.0",
+  "private": true,
+  "description": "Brindavan College LMS - student portal with AI study companion",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "create-admin": "node --env-file-if-exists=.env scripts/create-admin.js",
+    "backup": "node --env-file-if-exists=.env scripts/backup.js",
+    "setup-secrets": "node scripts/setup-local-secrets.js"
+  }
+}

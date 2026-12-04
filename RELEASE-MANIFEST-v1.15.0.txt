@@ -1,0 +1,8 @@
+BCE LMS Release v1.15.0
+Base: BCE-LMS-Security-Baseline-v1.14.0
+Increment: Admin CSV bulk account provisioning
+Schema: no new schema objects; uses existing users, profiles, departments and audit_log tables
+Migration: none required
+Automated tests: 207 passed, 0 failed
+Changed JavaScript syntax checks: passed
+Production deployment/WAF/DAST/penetration/restore checks: not executed; remain open

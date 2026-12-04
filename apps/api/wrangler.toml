@@ -1,0 +1,16 @@
+name = "bce-lms-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-03"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+APP_ENV = "development"
+ALLOWED_ORIGINS = "http://localhost:5173"
+
+# Configure production secrets with `wrangler secret put`; never commit credentials.
+# SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and AI provider keys belong in Worker secrets.
+
+# Add the Hyperdrive binding only after creating it for the selected Supabase endpoint.
+# [[hyperdrive]]
+# binding = "HYPERDRIVE"
+# id = "<Cloudflare Hyperdrive ID>"

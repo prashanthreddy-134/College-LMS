@@ -1,0 +1,14 @@
+BCE LMS v1.22.1 — Supabase schema mapping preparation
+
+Updated:
+- Prisma schema now maps the five existing Supabase public tables and UUID identifiers.
+- Added docs/SUPABASE-SCHEMA-MAPPING-v1.22.1.md with scope, mapping, limitations and safe next steps.
+
+Not included / not claimed:
+- No Supabase SQL or migrations were executed.
+- No live database connection was tested.
+- Cloudflare Worker still exposes only /health.
+- Authentication, LMS business APIs, RLS policy review and React integration remain incomplete.
+- Prisma validation was not run in this environment because installing the pinned Prisma package timed out.
+
+Safety: do not run migrations or db push against the existing Supabase project yet.

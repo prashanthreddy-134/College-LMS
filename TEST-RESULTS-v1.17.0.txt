@@ -1,0 +1,13 @@
+BCE LMS v1.17.0 test results
+
+Command: npm test
+Tests: 211
+Passed: 211
+Failed: 0
+Skipped: 0
+
+Syntax checks:
+- node --check src/ai.js: PASS
+- node --check public/student/app.js: PASS
+
+Includes student AI progress-coach and assignment-planner tests, un-enrolled class access rejection, existing AI privacy and role-scope tests, teacher AI tests, and the complete application regression suite.

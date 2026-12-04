@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BCE LMS · Administrator console</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+
+<section id="signin" class="wrap" hidden>
+  <div class="glass panel narrow">
+    <div class="scene" aria-hidden="true"><div class="cube"><b class="f1"></b><b class="f2"></b><b class="f3"></b><b class="f4"></b><b class="f5"></b><b class="f6"></b></div></div>
+    <p class="muted">Brindavan College of Engineering</p>
+    <h1>Administrator sign-in</h1>
+    <div id="sessionRecovery" class="glass card" hidden></div>
+    <form id="loginForm" class="stack">
+      <label>Username <input name="username" autocomplete="username" required maxlength="20"></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <button>Sign in</button>
+    </form>
+  </div>
+</section>
+
+<section id="changePw" class="wrap" hidden>
+  <div class="glass panel narrow">
+    <h1>Set a new password</h1>
+    <p class="muted">Your account was created or reset with a temporary password. Choose your own before continuing. Use 10 or more characters.</p>
+    <form id="pwForm" class="stack">
+      <label>Temporary password <input name="currentPassword" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <label>New password <input name="newPassword" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></label>
+      <label>Repeat new password <input name="repeat" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></label>
+      <button>Save password</button>
+    </form>
+  </div>
+</section>
+
+<section id="mfa" class="wrap" hidden>
+  <div class="glass panel narrow">
+    <h1 id="mfaTitle"></h1>
+    <p class="muted" id="mfaHelp"></p>
+    <p class="cred" id="mfaKey" hidden></p>
+    <form id="mfaForm" class="stack">
+      <label>Six-digit code <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required maxlength="6"></label>
+      <button>Confirm</button>
+    </form>
+    <button class="ghost" id="mfaCancel" type="button">Back to sign-in</button>
+  </div>
+</section>
+<div id="shell" class="shell" hidden>
+  <aside class="glass side">
+    <p class="brand">BCE Admin</p>
+    <nav aria-label="Sections">
+      <button data-view="overview">Overview</button>
+      <button data-view="accounts">Accounts</button>
+      <button data-view="audit">Audit log</button>
+      <button data-view="college">College setup</button>
+      <button data-view="profiles">Academic profiles</button>
+      <button data-view="student-services">Student services</button>
+    </nav>
+    <div class="who"><span id="who"></span><button class="ghost" data-logout>Sign out</button></div>
+  </aside>
+  <main>
+    <section id="v-overview">
+      <header class="ph"><h1>Overview</h1></header>
+      <div id="stats" class="stats"></div>
+      <h2>Recent activity</h2>
+      <div id="recent" class="glass list"></div>
+      <h2>Admin AI · Institutional insights</h2>
+      <p class="muted">Ask about operational trends using aggregate course-level metrics only. Cohorts smaller than five are omitted. No student names, IDs, individual marks or attendance records are sent to the AI provider. Review all suggestions before acting.</p>
+      <form id="adminAiForm" class="glass form stack">
+        <label>Question <textarea name="prompt" rows="3" minlength="3" maxlength="1200" required placeholder="Summarize attendance patterns and suggest non-punitive follow-up actions."></textarea></label>
+        <label><input name="consent" type="checkbox" required> I approve sending the displayed aggregate institutional metrics to the configured AI provider.</label>
+        <button type="submit">Generate aggregate insights</button>
+      </form>
+      <div id="adminAiResult" class="glass list" aria-live="polite">AI insights will appear here for administrator review.</div>
+      <h2>My notifications</h2>
+      <div id="adminNotifications" class="glass list"></div>
+    </section>
+    <section id="v-accounts" hidden>
+      <header class="ph"><h1>Accounts</h1><p class="muted">Only administrators create accounts. Each new user gets a temporary password.</p></header>
+      <details class="glass card" id="bulkImportPanel">
+        <summary><strong>Bulk import students and faculty (CSV)</strong></summary>
+        <p class="muted">Upload up to 500 accounts. Preview validates every row before creating anything. Passwords are generated server-side and shown once after commit.</p>
+        <p class="muted">Required CSV header, in this exact order: <code>name,role,email,rollNo,departmentCode,program,semester,section</code>. Role must be student or teacher. Leave optional cells blank.</p>
+        <label>CSV contents <textarea id="bulkImportCsv" rows="8" maxlength="262144" spellcheck="false" placeholder="name,role,email,rollNo,departmentCode,program,semester,section&#10;Asha Kumar,student,asha@example.edu,ISE2026001,ISE,BE ISE,7,A&#10;Ravi Rao,teacher,ravi@example.edu,,ISE,BE ISE,,"></textarea></label>
+        <div class="actions"><button type="button" id="bulkImportPreview" class="ghost">Validate CSV</button><button type="button" id="bulkImportCommit" disabled>Import valid accounts</button></div>
+        <div id="bulkImportReport" class="list" aria-live="polite"></div>
+        <div id="bulkImportCredentials" class="list" aria-live="polite"></div>
+      </details>
+      <form id="createForm" class="glass form">
+        <label>Full name <input name="name" required minlength="2" maxlength="60"></label>
+        <label>Role <select name="role"><option value="student">Student</option><option value="teacher">Teacher</option></select></label>
+        <button>Create account</button>
+      </form>
+      <div id="cred"></div>
+      <div class="glass tablewrap">
+        <table>
+          <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="userRows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="v-audit" hidden>
+      <header class="ph"><h1>Audit log</h1><p class="muted">Latest 200 events.</p></header>
+      <div class="glass tablewrap">
+        <table>
+          <thead><tr><th>Time (UTC)</th><th>Actor</th><th>Action</th><th>Target</th><th>IP</th></tr></thead>
+          <tbody id="auditRows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="v-college" hidden>
+      <header class="ph"><h1>College setup</h1><p class="muted">Manage departments and academic terms. Existing accounts are preserved.</p></header>
+      <h2>Departments</h2>
+      <form id="departmentForm" class="glass form">
+        <label>Department code <input name="code" required maxlength="12" placeholder="ISE"></label>
+        <label>Department name <input name="name" required maxlength="100"></label>
+        <button>Add department</button>
+      </form>
+      <div id="departmentRows" class="glass list"></div>
+      <h2>Academic terms</h2>
+      <form id="termForm" class="glass form">
+        <label>Term label <input name="label" required maxlength="80" placeholder="2026 Odd Semester"></label>
+        <label>Start date <input name="startDate" type="date" required></label>
+        <label>End date <input name="endDate" type="date" required></label>
+        <label>Status <select name="status"><option value="planned">Planned</option><option value="active">Active</option><option value="completed">Completed</option></select></label>
+        <button>Create academic term</button>
+      </form>
+      <div id="termRows" class="glass list"></div>
+      <h2>Institutional timetable editor</h2>
+      <p class="muted">Administrators can adjust class slots and faculty assignments. The server rejects teacher, room and enrolled-student conflicts.</p>
+      <form id="adminTimetableForm" class="glass form">
+        <label>Class <select name="classId" required></select></label>
+        <label>Day <select name="day"><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option></select></label>
+        <label>Time range <input name="time" required pattern="([01][0-9]|2[0-3]):[0-5][0-9]-([01][0-9]|2[0-3]):[0-5][0-9]" placeholder="09:00-10:00"></label>
+        <label>Room <input name="room" required maxlength="20"></label>
+        <label>New teacher username (optional) <input name="teacherUsername" maxlength="30"></label>
+        <button>Save timetable change</button>
+      </form>
+      <h2>Bulk student subject allocation</h2>
+      <p class="muted">Enter one existing student username per line. Preview is side-effect free; commit revalidates capacity and timetable conflicts atomically.</p>
+      <form id="adminBulkEnrolForm" class="glass form stack">
+        <label>Class <select name="classId" required></select></label>
+        <label>Student usernames <textarea name="usernames" rows="6" maxlength="12000" required placeholder="S2026001&#10;S2026002"></textarea></label>
+        <div class="actions"><button type="button" class="ghost" id="bulkEnrolPreview">Preview allocation</button><button type="button" id="bulkEnrolCommit" disabled>Commit allocation</button></div>
+        <div id="bulkEnrolReport" class="list" aria-live="polite">Preview the allocation before committing.</div>
+      </form>
+      <h2>Academic reports and exports</h2>
+      <p class="muted">Institution-wide totals are aggregate. Grade and attendance CSV exports contain identifiable academic records and should be stored only in approved college locations.</p>
+      <form id="adminReportForm" class="glass form">
+        <label>From date <input name="from" type="date"></label>
+        <label>To date <input name="to" type="date"></label>
+        <button type="submit">Refresh summary</button>
+      </form>
+      <div id="adminReportSummary" class="glass list" aria-live="polite">Choose a date range to load the academic summary.</div>
+      <div class="actions">
+        <a class="button ghost" href="/api/reports/grades.csv">Export grades CSV</a>
+        <a class="button ghost" href="/api/reports/attendance.csv">Export attendance CSV</a>
+      </div>
+      <h2>Academic calendar event</h2>
+      <form id="calendarForm" class="glass form">
+        <label>Event title <input name="title" required maxlength="120"></label>
+        <label>Description <textarea name="description" maxlength="1000"></textarea></label>
+        <label>Start date <input name="startDate" type="date" required></label>
+        <label>End date <input name="endDate" type="date" required></label>
+        <label>Audience <select name="audience"><option value="all">Everyone</option><option value="students">Students</option><option value="teachers">Teachers</option></select></label>
+        <button>Add calendar event</button>
+      </form>
+      <div id="calendarEvents" class="glass list"></div>
+      <h2>Publish an announcement</h2>
+      <form id="adminAnnouncementForm" class="glass form">
+        <label>Audience <select name="audience"><option value="all">Everyone</option><option value="students">Students</option><option value="teachers">Teachers</option><option value="class">One class</option></select></label>
+        <label id="adminAnnouncementClassField" hidden>Class <select name="classId"></select></label>
+        <label>Title <input name="title" required maxlength="120"></label>
+        <label>Message <textarea name="body" required maxlength="2000"></textarea></label>
+        <button>Publish announcement</button>
+      </form>
+    </section>
+    <section id="v-student-services" hidden>
+      <header class="ph"><h1>Student services</h1><p class="muted">Review certificate requests and manage placement opportunities and applications.</p></header>
+      <h2>College certificate eligibility policy</h2>
+      <p class="muted">Configure only rules formally approved by the college. An active policy blocks issuance when a required criterion is not met. Certificate types outside the policy require a documented manual review.</p>
+      <form id="certificateEligibilityForm" class="glass form stack">
+        <label>Applies to certificate types <select name="appliesTo" multiple required size="5"><option value="bonafide">Bonafide</option><option value="course-completion">Course completion</option><option value="participation">Participation</option><option value="achievement">Achievement</option><option value="other">Other</option></select></label>
+        <label>Minimum attendance percentage (leave blank if not required) <input name="minimumAttendancePercent" type="number" min="0" max="100" step="0.1"></label>
+        <label>Minimum published grade percentage (leave blank if not required) <input name="minimumPublishedGradePercent" type="number" min="0" max="100" step="0.1"></label>
+        <label><input name="requireAllModulesComplete" type="checkbox"> Require all published learning modules completed</label>
+        <label><input name="active" type="checkbox"> Activate this policy</label>
+        <button>Save eligibility policy</button>
+      </form>
+      <div id="certificateEligibilityStatus" class="glass list" aria-live="polite"></div>
+      <h2>Course content approval queue</h2>
+      <p class="muted">Review faculty-submitted course revisions before students can access them.</p>
+      <div id="adminCourseContentReview" class="cards" aria-live="polite"></div>
+      <h2>Result review and moderation</h2>
+      <p class="muted">Students can request a review of published results. Only administrators can approve a mark change. Every approved change is recorded in an immutable history entry.</p>
+      <div id="adminGradeReviewRequests" class="cards" aria-live="polite"></div>
+      <h3>Recent grade changes</h3><div id="adminGradeChangeHistory" class="glass list"></div>
+      <h2>Certificate requests</h2><div id="adminCertificateRequests" class="cards"></div>
+      <h2>College-wide student learning-support indicators</h2><p class="muted">These are transparent heuristic indicators, not validated predictions or probabilities. Staff must review the evidence with each student.</p><div id="adminStudentRisk" class="cards"></div><h3>Support review history</h3><div id="adminRiskReviews" class="glass list"></div>
+      <h2>Publish placement opportunity</h2>
+      <form id="placementJobForm" class="glass form stack">
+        <label>Job title <input name="title" required minlength="3" maxlength="140"></label>
+        <label>Company <input name="company" required minlength="2" maxlength="120"></label>
+        <label>Location <input name="location" maxlength="120" value="India"></label>
+        <label>Employment type <select name="employmentType"><option value="full-time">Full-time</option><option value="internship">Internship</option><option value="part-time">Part-time</option><option value="contract">Contract</option></select></label>
+        <label>Description <textarea name="description" required minlength="30" maxlength="5000" rows="5"></textarea></label>
+        <label>Eligibility <textarea name="eligibility" maxlength="1000" rows="2"></textarea></label>
+        <label>Skills <input name="skills" maxlength="1000"></label>
+        <label>External application URL (HTTPS, optional) <input name="applicationUrl" type="url" maxlength="500"></label>
+        <label>Closing date <input name="closesAt" type="date"></label>
+        <label>Status <select name="status"><option value="draft">Draft</option><option value="published">Publish now</option></select></label>
+        <button>Create placement opportunity</button>
+      </form>
+      <h2>Placement opportunities</h2><div id="adminPlacementJobs" class="glass list"></div>
+      <h2>Placement applications</h2><div id="adminPlacementApplications" class="glass list"></div>
+    </section>
+    <section id="v-profiles" hidden>
+      <header class="ph"><h1>Academic profiles</h1><p class="muted">Restricted student and faculty details. Only administrators can view this data.</p></header>
+      <div class="glass tablewrap"><table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Roll no.</th><th>Department</th><th>Semester</th><th>Email</th><th>Phone</th></tr></thead><tbody id="profileRows"></tbody></table></div>
+      <h2>Assign academic details</h2>
+      <form id="academicProfileForm" class="glass form">
+        <label>Account username <input name="username" required maxlength="30"></label>
+        <label>Roll number <input name="rollNo" maxlength="30"></label>
+        <label>Department <select name="departmentId"><option value="">Unassigned</option></select></label>
+        <label>Program <input name="program" maxlength="100"></label>
+        <label>Semester <input name="semester" type="number" min="1" max="12"></label>
+        <label>Section <input name="section" maxlength="10"></label>
+        <label>Faculty designation <input name="designation" maxlength="80"></label>
+        <label>Guardian name <input name="guardianName" maxlength="100"></label>
+        <label>Guardian phone <input name="guardianPhone" type="tel" maxlength="20"></label>
+        <button>Save academic details</button>
+      </form>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
+<script src="workspace-nav.js" defer></script>
+</body>
+</html>

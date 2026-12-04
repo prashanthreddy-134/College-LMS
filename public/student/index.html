@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BCE LMS · Student</title>
+<link rel="stylesheet" href="/admin/styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+
+<section id="signin" class="wrap" hidden>
+  <div class="glass panel narrow">
+    <div class="scene" aria-hidden="true"><div class="cube"><b class="f1"></b><b class="f2"></b><b class="f3"></b><b class="f4"></b><b class="f5"></b><b class="f6"></b></div></div>
+    <p class="muted">Brindavan College of Engineering</p>
+    <h1>Student sign-in</h1>
+    <div id="sessionRecovery" class="glass card" hidden></div>
+    <form id="loginForm" class="stack">
+      <label>Username <input name="username" autocomplete="username" required maxlength="20"></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <button>Sign in</button>
+    </form>
+  </div>
+</section>
+
+<section id="changePw" class="wrap" hidden>
+  <div class="glass panel narrow">
+    <h1>Set a new password</h1>
+    <p class="muted">Choose your own password before continuing. Use 10 or more characters.</p>
+    <form id="pwForm" class="stack">
+      <label>Temporary password <input name="currentPassword" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <label>New password <input name="newPassword" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></label>
+      <label>Repeat new password <input name="repeat" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></label>
+      <button>Save password</button>
+    </form>
+  </div>
+</section>
+
+<div id="shell" class="shell" hidden>
+  <aside class="glass side">
+    <p class="brand">BCE Student</p>
+    <div class="who"><span id="who"></span><button class="ghost" data-logout>Sign out</button></div>
+  </aside>
+  <main>
+    <section id="v-overview">
+      <header class="ph"><h1>My learning</h1><p class="muted">Your classes and progress.</p></header>
+      <div id="stats" class="stats"></div>
+      <h2>Attendance and learning insights</h2><div id="studentInsights" class="cards"></div>
+      <h2>Subject performance analytics</h2><div id="studentAnalytics" class="cards"></div>
+      <h2>Learning support indicators</h2><p class="muted">These are transparent academic support signals, not predictions or disciplinary decisions.</p><div id="studentRiskSummary" class="cards" aria-live="polite"></div>
+      <h2>Attendance correction request</h2>
+      <form id="attendanceAppealForm" class="glass form stack">
+        <label>Subject <select name="classId" id="appealClass" required></select></label>
+        <label>Attendance date <input name="sessionDate" type="date" required></label>
+        <label>Reason <textarea name="reason" required minlength="10" maxlength="1000" rows="3" placeholder="Explain why this attendance record should be reviewed."></textarea></label>
+        <button>Submit attendance request</button>
+      </form>
+      <div id="attendanceAppeals" class="glass list"></div>
+      <h2>Learning achievements</h2><div id="studentExperience" class="glass list"></div>
+      <h2>Notification preferences</h2>
+      <form id="notificationPreferencesForm" class="glass form stack">
+        <label><input type="checkbox" name="inApp"> In-app notifications</label>
+        <label><input type="checkbox" name="email"> Email notifications (requires college email delivery setup)</label>
+        <label><input type="checkbox" name="webPush"> Browser push (requires college push delivery configuration)</label>
+        <label><input type="checkbox" name="assignmentReminders"> Assignment reminders</label>
+        <label><input type="checkbox" name="examReminders"> Exam reminders</label>
+        <label><input type="checkbox" name="attendanceAlerts"> Attendance alerts</label>
+        <label><input type="checkbox" name="teacherReplies"> Teacher replies</label>
+        <button>Save preferences</button>
+      </form>
+      <h2>Placement preparation</h2>
+      <form id="placementProfileForm" class="glass form stack">
+        <label>Target role <input name="targetRole" maxlength="100" placeholder="Frontend Developer"></label>
+        <label>Target sector <input name="targetSector" maxlength="100" placeholder="Software / IT"></label>
+        <label>Skills <textarea name="skills" maxlength="2000" rows="3" placeholder="JavaScript, React, SQL..."></textarea></label>
+        <label>Resume URL (HTTPS) <input name="resumeUrl" type="url" maxlength="500" placeholder="https://..."></label>
+        <button>Save placement profile</button>
+      </form>
+      <form id="placementResumeForm" class="glass form stack">
+        <h3>Private resume upload</h3>
+        <label>Resume file (PDF or DOCX; max 8 MB) <input name="file" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required></label>
+        <p class="muted">Your resume is stored privately. It is malware-scanned and text-extracted before it can be attached to an application. Only placement administrators can access it for your applications.</p>
+        <button>Upload and scan resume</button>
+      </form>
+      <div id="studentResumeStatus" class="glass list" aria-live="polite"></div>
+      <h2>Placement opportunities</h2>
+      <div id="placementJobs" class="cards"></div>
+      <h3>My placement applications</h3><div id="placementApplications" class="glass list"></div>
+      <h2>Certificates</h2>
+      <form id="certificateRequestForm" class="glass form stack">
+        <label>Certificate type <select name="type" required><option value="">Choose type</option><option value="bonafide">Bonafide</option><option value="course-completion">Course completion</option><option value="participation">Participation</option><option value="achievement">Achievement</option><option value="other">Other</option></select></label>
+        <label>Reason / details <textarea name="reason" maxlength="500" rows="2"></textarea></label>
+        <button>Request certificate</button>
+      </form>
+      <div id="certificateRequests" class="glass list"></div>
+      <div id="studentCertificates" class="glass list"></div>
+      <h2>Weekly timetable</h2>
+      <div id="timetable" class="week"></div>
+      
+      <section class="glass panel" aria-labelledby="aiTitle">
+        <div class="ph"><span class="tag">AI-powered learning</span><h2 id="aiTitle">BCE AI Study Companion</h2>
+          <p class="muted">Ask questions, get explanations, build a study plan, or generate practice guidance from your enrolled course materials and academic progress.</p>
+        </div>
+        <form id="studentAiForm" class="stack">
+          <label>Use course context <select name="classId" id="aiClass"><option value="">All my enrolled courses</option></select></label>
+          <label>Assistant mode <select name="mode"><option value="tutor">Explain / tutor me</option><option value="study-plan">Personal study plan</option><option value="practice">Practice questions and revision</option><option value="practice-quiz">Interactive AI practice quiz (ungraded)</option><option value="flashcards">Generate flashcards</option><option value="summarize">Summarize course topics</option><option value="exam-prep">Exam preparation</option><option value="doubt-solver">Step-by-step doubt solving</option><option value="placement-prep">Placement preparation plan</option><option value="interview-practice">Mock interview practice</option><option value="progress-coach">My academic progress coach</option><option value="assignment-planner">Assignment and deadline planner</option></select></label>
+          <div class="ai-quick-prompts" aria-label="Quick AI prompts"><button type="button" class="ghost" data-ai-prompt="Explain this topic step by step with one worked example and 3 practice questions.">Explain a topic</button><button type="button" class="ghost" data-ai-prompt="Create a realistic 7-day revision plan using my upcoming assessments.">Plan my week</button><button type="button" class="ghost" data-ai-prompt="Review my academic progress and give me three practical actions to improve.">Review my progress</button></div>
+          <label>Your question or goal <textarea name="prompt" required minlength="3" maxlength="2000" rows="4" placeholder="Example: Explain normalization in DBMS with a simple example, then test me with 5 questions."></textarea></label>
+          <label class="ai-consent"><input type="checkbox" name="consent" required> I understand that my enrolled course/module details and my own published grades, attendance summary, and (for placement modes) placement profile may be sent to the college-configured AI provider to answer this request.</label>
+          <button id="studentAiSubmit">Ask BCE AI</button>
+        </form>
+        <article id="studentAiResult" class="glass list" aria-live="polite" hidden></article>
+        <p class="muted">AI may make mistakes. It is a study aid, not an official source for marks, attendance, deadlines, or exam decisions. Do not enter passwords or sensitive personal information.</p>
+      </section>
+      <h2>Classes</h2>
+      <div id="classCards" class="cards"></div>
+      <h2>My results</h2><div id="studentGrades" class="glass list"></div>
+      <h2>Announcements</h2><div id="studentAnnouncements" class="glass list"></div>
+      <h2>Notifications</h2><div id="studentNotifications" class="glass list"></div>
+      <h2>Academic calendar</h2><div id="studentCalendar" class="glass list"></div>
+      <h2>My contact profile</h2>
+      <form id="studentProfileForm" class="glass form">
+        <label>Email <input name="email" type="email" maxlength="254"></label>
+        <label>Phone <input name="phone" type="tel" maxlength="20"></label>
+        <button>Save contact details</button>
+      </form>
+    </section>
+    <section id="v-class" hidden>
+      <header class="ph"><h1 id="cTitle"></h1><p class="muted" id="cMeta"></p></header>
+      <div id="moduleList" class="cards"></div>
+      <h2>Published course lessons and readings</h2>
+      <div id="courseContentList" class="cards"></div>
+      <h2>Study materials</h2><div id="materialList" class="cards"></div>
+      <h2>My attendance</h2>
+      <div id="attendance" class="glass list"></div>
+      <h2>Recordings</h2>
+      <div id="recordings" class="cards"></div>
+      <h2>Quizzes and assignments</h2>
+      <div id="assessList" class="cards"></div>
+      <h2>Online examinations</h2><div id="examList" class="cards"></div>
+      <h2>Assignment extension requests</h2>
+      <div id="extensionRequests" class="glass list"></div>
+      <h2>Ask your teacher</h2>
+      <form id="doubtForm" class="glass form stack">
+        <label>Question subject <input name="subject" required minlength="3" maxlength="120"></label>
+        <label>Your question <textarea name="body" required minlength="5" maxlength="2000" rows="4"></textarea></label>
+        <button>Send question</button>
+      </form>
+      <p id="doubtPresence" class="muted" aria-live="polite">Checking teacher availability…</p>
+      <div id="doubtThreads" class="cards"></div>
+      <h2>Course feedback</h2>
+      <form id="feedbackForm" class="glass form stack">
+        <label>Rating <select name="rating" required><option value="">Choose rating</option><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Average</option><option value="2">2 - Poor</option><option value="1">1 - Very poor</option></select></label>
+        <label>Comments (optional) <textarea name="comments" maxlength="1500" rows="3"></textarea></label>
+        <button>Submit feedback</button>
+      </form>
+      <div id="myFeedback" class="glass list"></div>
+      <p><button class="ghost" data-back>Back to classes</button></p>
+    </section>
+  </main>
+</div>
+<section id="materialReader" class="reader" role="dialog" aria-modal="true" aria-labelledby="materialReaderTitle" hidden>
+  <div class="reader-panel glass">
+    <header class="reader-head"><h2 id="materialReaderTitle">Course material</h2><button id="closeMaterialReader" class="ghost" type="button">Close reader</button></header>
+    <iframe id="materialReaderFrame" title="PDF course material" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+    <p class="muted">This private preview link expires automatically. Reopen the material if it expires.</p>
+  </div>
+</section>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
+<script src="workspace-nav.js" defer></script>
+</body>
+</html>
